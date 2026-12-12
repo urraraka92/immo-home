@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IMMOHOME - Vente de maisons</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1 class="logo">IMMO<span>HOME</span></h1>
+
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#maisons">Nos maisons</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="btn">Nous contacter</a>
+    </nav>
+</header>
+
+<!-- ACCUEIL -->
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <h2>Trouvez la maison<br>de vos rêves</h2>
+
+        <p>
+            Découvrez notre sélection de maisons
+            exceptionnelles à vendre.
+        </p>
+
+        <a href="#maisons" class="btn">
+            Découvrir les maisons
+        </a>
+    </div>
+</section>
+
+<!-- RECHERCHE -->
+<section class="search-section">
+    <h2>Rechercher un bien immobilier</h2>
+
+    <div class="search-box">
+        <input type="text"
+               id="ville"
+               placeholder="Ville">
+
+        <select id="prix">
+            <option value="">Tous les prix</option>
+            <option value="200000">Moins de 200 000 €</option>
+            <option value="300000">Moins de 300 000 €</option>
+            <option value="500000">Moins de 500 000 €</option>
+        </select>
+
+        <button onclick="rechercherMaison()">
+            Rechercher
+        </button>
+    </div>
+</section>
+
+<!-- MAISONS -->
+<section class="maisons" id="maisons">
+
+    <h2>Nos maisons à vendre</h2>
+
+    <p class="subtitle">
+        Découvrez nos meilleures opportunités immobilières.
+    </p>
+
+    <div class="maison-container" id="maisonContainer">
+
+        <article class="maison-card"
+                 data-ville="paris"
+                 data-prix="250000">
+
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+                 alt="Maison moderne">
+
+            <div class="card-content">
+                <h3>Maison moderne</h3>
+                <p>📍 Paris, France</p>
+                <div class="details">
+                    <span>🛏 4 chambres</span>
+                    <span>🚿 2 salles de bain</span>
+                </div>
+
+                <h4>250 000 €</h4>
+
+                <button onclick="voirDetails('Maison moderne', 'Paris', '250 000 €', '4 chambres', 'Maison moderne avec jardin et terrasse.')">
+                    Voir les détails
+                </button>
+            </div>
+        </article>
+
+        <article class="maison-card"
+                 data-ville="lyon"
+                 data-prix="180000">
+
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+                 alt="Maison familiale">
+
+            <div class="card-content">
+                <h3>Maison familiale</h3>
+                <p>📍 Lyon, France</p>
+
+                <div class="details">
+                    <span>🛏 3 chambres</span>
+                    <span>🚿 2 salles de bain</span>
+                </div>
+
+                <h4>180 000 €</h4>
+
+                <button onclick="voirDetails('Maison familiale', 'Lyon', '180 000 €', '3 chambres', 'Belle maison familiale avec jardin.')">
+                    Voir les détails
+                </button>
+            </div>
+        </article>
+
+        <article class="maison-card"
+                 data-ville="marseille"
+                 data-prix="350000">
+
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+                 alt="Villa contemporaine">
+
+            <div class="card-content">
+                <h3>Villa contemporaine</h3>
+                <p>📍 Marseille, France</p>
+
+                <div class="details">
+                    <span>🛏 5 chambres</span>
+                    <span>🚿 3 salles de bain</span>
+                </div>
+
+                <h4>350 000 €</h4>
+
+                <button onclick="voirDetails('Villa contemporaine', 'Marseille', '350 000 €', '5 chambres', 'Villa contemporaine avec piscine.')">
+                    Voir les détails
+                </button>
+            </div>
+        </article>
+
+    </div>
+
+    <p id="aucunResultat" class="aucun">
+        Aucune maison trouvée.
+    </p>
+
+</section>
+
+<!-- A PROPOS -->
+<section class="apropos" id="apropos">
+    <h2>À propos de IMMOHOME</h2>
+
+    <p>
+        IMMOHOME vous accompagne dans votre projet
+        immobilier. Notre objectif est de vous aider
+        à trouver le logement idéal au meilleur prix.
+    </p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Contactez-nous</h2>
+
+    <form id="contactForm">
+
+        <input type="text"
+               placeholder="Votre nom"
+               required>
+
+        <input type="email"
+               placeholder="Votre adresse email"
+               required>
+
+        <input type="text"
+               placeholder="Sujet"
+               required>
+
+        <textarea placeholder="Votre message"
+                  required></textarea>
+
+        <button type="submit">
+            Envoyer le message
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+</section>
+
+<footer>
+    <h2>IMMOHOME</h2>
+    <p>© 2026 IMMOHOME - Tous droits réservés.</p>
+</footer>
+
+<!-- FENÊTRE DE DETAILS -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="fermerModal()">&times;</span>
+
+        <h2 id="modalTitre"></h2>
+        <p id="modalVille"></p>
+        <h3 id="modalPrix"></h3>
+        <p id="modalChambres"></p>
+        <p id="modalDescription"></p>
+
+        <a href="#contact"
+           onclick="fermerModal()"
+           class="btn">
+            Contacter l'agence
+        </a>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
