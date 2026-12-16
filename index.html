@@ -1,294 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="IMMOHOME, découvrez nos maisons, villas, appartements et immeubles à vendre.">
-
-    <title>IMMOHOME | Vente Immobilière</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>immo-home – Maisons, appartements, immeubles, résidences et villas</title>
+  <meta name="description" content="immo-home : annonces immobilières de maisons, appartements, immeubles, résidences et villas, avec plans et documents scannés.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<!-- ================= HEADER ================= -->
-
-<header>
-    <nav class="navbar">
-
-        <h1 class="logo">
-            IMMO<span>HOME</span>
-        </h1>
-
-        <ul class="nav-links">
-            <li><a href="#accueil">Accueil</a></li>
-            <li><a href="#maisons">Nos biens</a></li>
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <a href="#contact" class="btn">
-            Nous contacter
-        </a>
-
+  <header class="top">
+    <a class="logo" href="#accueil" aria-label="immo-home, accueil">immo<span>-home</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#biens">Biens</a>
+      <a href="#scans">Scans</a>
+      <a href="#contact">Contact</a>
     </nav>
-</header>
+  </header>
 
+  <main>
+    <section class="hero" id="accueil">
+      <h1>Trouvez le bien,<br>lisez tous ses documents.</h1>
+      <p>Maisons, appartements, immeubles, résidences et villas. Chaque annonce vient avec ses plans et diagnostics scannés.</p>
+      <form class="search" id="search" role="search">
+        <label>Type
+          <select id="f-type">
+            <option value="tous">Tous les biens</option>
+            <option value="maison">Maison</option>
+            <option value="appartement">Appartement</option>
+            <option value="immeuble">Immeuble</option>
+            <option value="residence">Résidence</option>
+            <option value="villa">Villa</option>
+          </select>
+        </label>
+        <label>Ville
+          <input id="f-ville" type="search" placeholder="Paris, Lyon, Nice…">
+        </label>
+        <label>Budget max (€)
+          <input id="f-prix" type="number" min="0" step="10000" placeholder="1 000 000">
+        </label>
+        <button type="submit">Rechercher</button>
+      </form>
+    </section>
 
-<!-- ================= ACCUEIL ================= -->
+    <section class="biens" id="biens">
+      <div class="head">
+        <h2>Nos biens</h2>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Filtrer par type"></div>
+      <div class="grid" id="grid"></div>
+    </section>
 
-<section class="hero" id="accueil">
+    <section class="scans" id="scans">
+      <h2>Des documents scannés, consultables en ligne</h2>
+      <p>Ouvrez un bien, puis choisissez un scan : plan, diagnostic énergétique, titre de propriété ou règlement. Zoomez pour lire les détails.</p>
+      <ul class="doc-types">
+        <li>Plan du bien</li>
+        <li>DPE</li>
+        <li>Diagnostics</li>
+        <li>Titre de propriété</li>
+      </ul>
+    </section>
 
-    <div class="hero-content">
+    <section class="contact" id="contact">
+      <h2>Parlons de votre projet</h2>
+      <form id="contact-form" novalidate>
+        <label>Nom<input name="nom" required autocomplete="name"></label>
+        <label>E-mail<input name="mail" type="email" required autocomplete="email"></label>
+        <label class="wide">Message<textarea name="msg" rows="4" required></textarea></label>
+        <button type="submit">Envoyer ma demande</button>
+        <p id="form-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
 
-        <h2>
-            Trouvez la maison<br>
-            de vos rêves
-        </h2>
+  <footer>
+    <p>immo-home · <a href="https://github.com/urraraka92/immo-home">Code source sur GitHub</a></p>
+  </footer>
 
-        <p>
-            Découvrez notre sélection de maisons,
-            villas, appartements et immeubles.
-        </p>
-
-        <a href="#maisons" class="btn">
-            Découvrir nos biens
-        </a>
-
+  <dialog id="modal" aria-labelledby="m-title">
+    <button class="close" id="m-close" aria-label="Fermer">Fermer</button>
+    <div class="m-body">
+      <div class="m-info">
+        <h3 id="m-title"></h3>
+        <p class="m-meta" id="m-meta"></p>
+        <p class="m-price" id="m-price"></p>
+        <p id="m-desc"></p>
+        <h4>Scans disponibles</h4>
+        <div class="m-docs" id="m-docs"></div>
+      </div>
+      <div class="m-viewer">
+        <div class="v-bar">
+          <span id="v-name"></span>
+          <span class="v-zoom">
+            <button id="z-out" aria-label="Dézoomer">−</button>
+            <button id="z-in" aria-label="Zoomer">+</button>
+          </span>
+        </div>
+        <div class="v-sheet" id="v-sheet"></div>
+      </div>
     </div>
+  </dialog>
 
-</section>
-
-
-<!-- ================= RECHERCHE ================= -->
-
-<section class="search-section">
-
-    <h2>Rechercher un bien immobilier</h2>
-
-    <p>
-        Trouvez facilement le bien qui correspond à vos besoins.
-    </p>
-
-    <div class="search-box">
-
-        <input
-            type="text"
-            id="ville"
-            placeholder="Rechercher une ville..."
-        >
-
-        <select id="prix">
-
-            <option value="">Tous les prix</option>
-
-            <option value="200000">
-                Moins de 200 000 €
-            </option>
-
-            <option value="300000">
-                Moins de 300 000 €
-            </option>
-
-            <option value="500000">
-                Moins de 500 000 €
-            </option>
-
-            <option value="1000000">
-                Moins de 1 000 000 €
-            </option>
-
-        </select>
-
-        <select id="type">
-
-            <option value="">Tous les types</option>
-            <option value="Maison">Maison</option>
-            <option value="Villa">Villa</option>
-            <option value="Appartement">Appartement</option>
-            <option value="Immeuble">Immeuble</option>
-            <option value="Duplex">Duplex</option>
-            <option value="Studio">Studio</option>
-
-        </select>
-
-        <button type="button" onclick="rechercherMaison()">
-            Rechercher
-        </button>
-
-        <button type="button" onclick="reinitialiserRecherche()">
-            Réinitialiser
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- ================= CATALOGUE ================= -->
-
-<section class="maisons" id="maisons">
-
-    <h2>Nos biens immobiliers</h2>
-
-    <p class="subtitle">
-        Découvrez notre sélection de biens immobiliers.
-    </p>
-
-    <div class="resultat-info">
-        <p id="nombreResultats"></p>
-    </div>
-
-    <div
-        class="maison-container"
-        id="maisonContainer"
-    >
-        <!-- Les annonces sont générées par JavaScript -->
-    </div>
-
-    <p id="aucunResultat" class="aucun">
-        Aucun bien immobilier trouvé.
-    </p>
-
-</section>
-
-
-<!-- ================= A PROPOS ================= -->
-
-<section class="apropos" id="apropos">
-
-    <h2>À propos de IMMOHOME</h2>
-
-    <p>
-        IMMOHOME est une plateforme dédiée à la vente
-        immobilière. Nous vous accompagnons dans votre
-        recherche de maisons, appartements, villas et
-        immeubles pour vous aider à trouver le bien idéal.
-    </p>
-
-</section>
-
-
-<!-- ================= CONTACT ================= -->
-
-<section class="contact" id="contact">
-
-    <h2>Contactez-nous</h2>
-
-    <p>
-        Vous avez trouvé un bien qui vous intéresse ?
-        Contactez notre agence.
-    </p>
-
-    <form id="contactForm">
-
-        <input
-            type="text"
-            id="nom"
-            placeholder="Votre nom"
-            required
-        >
-
-        <input
-            type="email"
-            id="email"
-            placeholder="Votre adresse email"
-            required
-        >
-
-        <input
-            type="text"
-            id="sujet"
-            placeholder="Sujet de votre demande"
-            required
-        >
-
-        <textarea
-            id="messageContact"
-            placeholder="Votre message..."
-            required
-        ></textarea>
-
-        <button type="submit">
-            Envoyer le message
-        </button>
-
-    </form>
-
-    <p id="message"></p>
-
-</section>
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    <h2>IMMOHOME</h2>
-
-    <p>
-        Votre futur logement commence ici.
-    </p>
-
-    <p>
-        © 2026 IMMOHOME - Tous droits réservés.
-    </p>
-
-</footer>
-
-
-<!-- ================= MODAL DETAILS ================= -->
-
-<div id="modal" class="modal">
-
-    <div class="modal-content">
-
-        <button
-            class="close"
-            onclick="fermerModal()"
-            aria-label="Fermer"
-        >
-            &times;
-        </button>
-
-        <img
-            id="modalImage"
-            src=""
-            alt="Photo du bien immobilier"
-        >
-
-        <span id="modalType" class="type-badge"></span>
-
-        <h2 id="modalTitre"></h2>
-
-        <p id="modalVille"></p>
-
-        <h3 id="modalPrix"></h3>
-
-        <p id="modalChambres"></p>
-
-        <p id="modalDescription"></p>
-
-        <a
-            href="#contact"
-            class="btn"
-            onclick="fermerModal()"
-        >
-            Contacter l'agence
-        </a>
-
-    </div>
-
-</div>
-
-
-<!-- ================= JAVASCRIPT ================= -->
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
