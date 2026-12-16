@@ -1,110 +1,224 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>immo-home – Maisons, appartements, immeubles, résidences et villas</title>
-  <meta name="description" content="immo-home : annonces immobilières de maisons, appartements, immeubles, résidences et villas, avec plans et documents scannés.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IMMOHOME : découvrez des maisons, appartements, villas et immeubles à vendre.">
+    <title>IMMOHOME - Vente immobilière</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="logo" href="#accueil" aria-label="immo-home, accueil">immo<span>-home</span></a>
-    <nav aria-label="Navigation principale">
-      <a href="#biens">Biens</a>
-      <a href="#scans">Scans</a>
-      <a href="#contact">Contact</a>
+
+<header class="header">
+    <a href="#accueil" class="logo">IMMO<span>HOME</span></a>
+
+    <nav class="navigation">
+        <a href="#accueil">Accueil</a>
+        <a href="#biens">Nos biens</a>
+        <a href="#scanner">Scanner décoration</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
     </nav>
-  </header>
+</header>
 
-  <main>
+<main>
     <section class="hero" id="accueil">
-      <h1>Trouvez le bien,<br>lisez tous ses documents.</h1>
-      <p>Maisons, appartements, immeubles, résidences et villas. Chaque annonce vient avec ses plans et diagnostics scannés.</p>
-      <form class="search" id="search" role="search">
-        <label>Type
-          <select id="f-type">
-            <option value="tous">Tous les biens</option>
-            <option value="maison">Maison</option>
-            <option value="appartement">Appartement</option>
-            <option value="immeuble">Immeuble</option>
-            <option value="residence">Résidence</option>
-            <option value="villa">Villa</option>
-          </select>
-        </label>
-        <label>Ville
-          <input id="f-ville" type="search" placeholder="Paris, Lyon, Nice…">
-        </label>
-        <label>Budget max (€)
-          <input id="f-prix" type="number" min="0" step="10000" placeholder="1 000 000">
-        </label>
-        <button type="submit">Rechercher</button>
-      </form>
-    </section>
-
-    <section class="biens" id="biens">
-      <div class="head">
-        <h2>Nos biens</h2>
-        <p id="count" aria-live="polite"></p>
-      </div>
-      <div class="tabs" id="tabs" role="tablist" aria-label="Filtrer par type"></div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <section class="scans" id="scans">
-      <h2>Des documents scannés, consultables en ligne</h2>
-      <p>Ouvrez un bien, puis choisissez un scan : plan, diagnostic énergétique, titre de propriété ou règlement. Zoomez pour lire les détails.</p>
-      <ul class="doc-types">
-        <li>Plan du bien</li>
-        <li>DPE</li>
-        <li>Diagnostics</li>
-        <li>Titre de propriété</li>
-      </ul>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2>Parlons de votre projet</h2>
-      <form id="contact-form" novalidate>
-        <label>Nom<input name="nom" required autocomplete="name"></label>
-        <label>E-mail<input name="mail" type="email" required autocomplete="email"></label>
-        <label class="wide">Message<textarea name="msg" rows="4" required></textarea></label>
-        <button type="submit">Envoyer ma demande</button>
-        <p id="form-msg" role="status"></p>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <p>immo-home · <a href="https://github.com/urraraka92/immo-home">Code source sur GitHub</a></p>
-  </footer>
-
-  <dialog id="modal" aria-labelledby="m-title">
-    <button class="close" id="m-close" aria-label="Fermer">Fermer</button>
-    <div class="m-body">
-      <div class="m-info">
-        <h3 id="m-title"></h3>
-        <p class="m-meta" id="m-meta"></p>
-        <p class="m-price" id="m-price"></p>
-        <p id="m-desc"></p>
-        <h4>Scans disponibles</h4>
-        <div class="m-docs" id="m-docs"></div>
-      </div>
-      <div class="m-viewer">
-        <div class="v-bar">
-          <span id="v-name"></span>
-          <span class="v-zoom">
-            <button id="z-out" aria-label="Dézoomer">−</button>
-            <button id="z-in" aria-label="Zoomer">+</button>
-          </span>
+        <div class="hero-content">
+            <p class="surtitle">VOTRE PROJET IMMOBILIER COMMENCE ICI</p>
+            <h1>Trouvez le bien immobilier de vos rêves</h1>
+            <p>Découvrez notre sélection de maisons, appartements, villas et immeubles.</p>
+            <a href="#biens" class="btn btn-orange">Découvrir nos biens</a>
         </div>
-        <div class="v-sheet" id="v-sheet"></div>
-      </div>
-    </div>
-  </dialog>
+    </section>
 
-  <script src="script.js"></script>
+    <section class="search-section" id="recherche">
+        <h2>Rechercher un bien</h2>
+
+        <div class="search-form">
+            <input type="text" id="ville" placeholder="Ville (ex : Paris)">
+
+            <select id="prix">
+                <option value="">Tous les budgets</option>
+                <option value="200000">Moins de 200 000 €</option>
+                <option value="400000">Moins de 400 000 €</option>
+                <option value="700000">Moins de 700 000 €</option>
+                <option value="1000000">Moins de 1 000 000 €</option>
+            </select>
+
+            <select id="type">
+                <option value="">Tous les types</option>
+                <option value="Maison">Maison</option>
+                <option value="Villa">Villa</option>
+                <option value="Appartement">Appartement</option>
+                <option value="Immeuble">Immeuble</option>
+                <option value="Duplex">Duplex</option>
+                <option value="Studio">Studio</option>
+            </select>
+
+            <button type="button" class="btn btn-blue" id="searchButton">Rechercher</button>
+            <button type="button" class="btn btn-light" id="resetButton">Réinitialiser</button>
+        </div>
+    </section>
+
+    <section class="properties-section" id="biens">
+        <div class="section-heading">
+            <p class="surtitle">NOTRE SÉLECTION</p>
+            <h2>Nos biens immobiliers</h2>
+            <p>Découvrez les propriétés disponibles à la vente.</p>
+        </div>
+
+        <p id="nombreResultats" class="results-count"></p>
+
+        <div id="maisonContainer" class="maison-container"></div>
+
+        <p id="aucunResultat" class="no-results" hidden>
+            Aucun bien ne correspond à votre recherche.
+        </p>
+    </section>
+
+    <!-- SCANNER DE DECORATION -->
+    <section class="scanner-section" id="scanner">
+        <div class="section-heading">
+            <p class="surtitle">IMAGINEZ VOTRE INTÉRIEUR</p>
+            <h2>Scanner de décoration</h2>
+            <p>
+                Activez la caméra de votre téléphone et découvrez
+                un exemple de décoration pour votre pièce.
+            </p>
+        </div>
+
+        <div class="scanner-card">
+            <div class="camera-container">
+                <video id="camera" autoplay playsinline muted></video>
+
+                <div id="decorationOverlay" class="decoration-overlay">
+                    <div class="virtual-picture">▧</div>
+                    <div class="virtual-plant plant-left">🌿</div>
+
+                    <div class="virtual-sofa">
+                        <div class="virtual-cushion"></div>
+                        <div class="virtual-cushion"></div>
+                    </div>
+
+                    <div class="virtual-table"></div>
+                    <div class="virtual-rug"></div>
+                    <div class="virtual-plant plant-right">🪴</div>
+                </div>
+
+                <div id="scanLine" class="scan-line"></div>
+
+                <div id="cameraMessage" class="camera-message">
+                    Activez la caméra pour commencer
+                </div>
+            </div>
+
+            <div class="camera-controls">
+                <button type="button" id="startCamera" class="btn btn-orange">
+                    📷 Démarrer le scanner
+                </button>
+
+                <button type="button" id="stopCamera" class="btn btn-blue">
+                    Arrêter la caméra
+                </button>
+            </div>
+
+            <div class="decoration-styles">
+                <h3>Choisissez un style de décoration</h3>
+
+                <div class="style-buttons">
+                    <button type="button" class="style-btn active" data-style="moderne">
+                        Moderne
+                    </button>
+                    <button type="button" class="style-btn" data-style="scandinave">
+                        Scandinave
+                    </button>
+                    <button type="button" class="style-btn" data-style="luxe">
+                        Luxe
+                    </button>
+                    <button type="button" class="style-btn" data-style="nature">
+                        Nature
+                    </button>
+                </div>
+
+                <p id="styleDescription">
+                    Style moderne : décoration élégante, canapé contemporain
+                    et mobilier épuré.
+                </p>
+            </div>
+
+            <p class="scanner-note">
+                Cette version affiche une proposition décorative en superposition
+                sur l'image de la caméra. Elle ne reconnaît pas encore la géométrie
+                de la pièce et ne place pas de vrais meubles en réalité augmentée.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-section" id="apropos">
+        <div>
+            <p class="surtitle">QUI SOMMES-NOUS ?</p>
+            <h2>Bienvenue chez IMMOHOME</h2>
+            <p>
+                IMMOHOME vous accompagne dans votre recherche immobilière.
+                Notre objectif est de vous aider à trouver le logement
+                qui correspond à vos envies et à votre projet.
+            </p>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="section-heading">
+            <p class="surtitle">PARLONS DE VOTRE PROJET</p>
+            <h2>Contactez-nous</h2>
+            <p>Une question sur un bien ? Envoyez-nous un message.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+            <label for="nom">Votre nom</label>
+            <input type="text" id="nom" required placeholder="Votre nom">
+
+            <label for="email">Votre adresse e-mail</label>
+            <input type="email" id="email" required placeholder="exemple@email.com">
+
+            <label for="sujet">Sujet</label>
+            <input type="text" id="sujet" required placeholder="Sujet de votre message">
+
+            <label for="messageContact">Votre message</label>
+            <textarea id="messageContact" rows="5" required
+                placeholder="Écrivez votre message..."></textarea>
+
+            <button type="submit" class="btn btn-blue">Envoyer le message</button>
+            <p id="message" role="status"></p>
+        </form>
+    </section>
+</main>
+
+<!-- FENETRE DES DETAILS D'UN BIEN -->
+<div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true"
+        aria-labelledby="modalTitre">
+        <button type="button" class="close" id="closeModal"
+            aria-label="Fermer">&times;</button>
+
+        <img id="modalImage" src="" alt="Photo du bien">
+
+        <div class="modal-details">
+            <span id="modalType" class="property-type"></span>
+            <h2 id="modalTitre"></h2>
+            <p id="modalVille"></p>
+            <h3 id="modalPrix"></h3>
+            <p id="modalChambres"></p>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <a href="#accueil" class="logo">IMMO<span>HOME</span></a>
+    <p>© 2026 IMMOHOME - Tous droits réservés.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
